@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Management System</title>
+    <style>
+        /* 1. Global Reset & Body */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #eef2f6; /* Soft blue-gray background */
+            color: #334155;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        /* 2. Main White Card Container */
+        .container {
+            max-width: 98%;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); /* Soft drop shadow */
+        }
+
+        /* 3. Typography */
+        h2 {
+            font-size: 24px;
+            color: #0f172a;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 4. Form Layout (Flexbox) */
+        .form-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap; /* Allows stacking on small screens */
+        }
+
+        /* 5. Inputs & Dropdown Styling */
+        input[type="text"], select {
+            flex: 1;
+            min-width: 200px;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #334155;
+            background-color: #f8fafc;
+            transition: all 0.3s ease; /* Smooth animation when clicked */
+        }
+
+        /* The blue glow when you click into a text box */
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+            background-color: #ffffff;
+        }
+
+        /* 6. Button Styling */
+        button {
+            padding: 14px 28px;
+            background-color: #3b82f6; /* Vibrant Action Blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background-color: #2563eb; /* Darker blue on hover */
+            transform: translateY(-1px); /* Slight lift effect */
+        }
+
+        button:active {
+            transform: translateY(1px); /* Press down effect when clicked */
+        }
+
+        /* 7. Table Styling */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px; /* Rounds the table corners */
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Table Headers */
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Table Data Cells */
+        td {
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        /* Remove double border on the very last row */
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Highlight the row when hovering with the mouse */
+        tr:hover td {
+            background-color: #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+    
+    <dialog id="historyModal" style="padding: 20px; border-radius: 8px; border: 1px solid #cbd5e1; width: 450px; max-width: 90%; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">
+            <h3 id="modalTitle" style="margin: 0; color: #334155;">📜 Asset History</h3>
+            <button onclick="document.getElementById('historyModal').close()" style="background-color: #ef4444; margin: 0; padding: 6px 12px; font-size: 13px;">Close</button>
+        </div>
+        <ul id="historyList" style="list-style-type: none; padding: 0; margin: 0; max-height: 300px; overflow-y: auto;">
+            </ul>
+    </dialog>
+
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0;">
+        <h2 style="margin: 0; border: none; padding: 0;">💻 JUDICIAL ASSET INVENTORY</h2>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="welcomeMessage" style="font-weight: 600; color: #3b82f6;"></span>
+            <button id="logoutBtn" style="background-color: #ef4444; padding: 8px 16px; font-size: 14px; width: auto; margin: 0;">Logout</button>
+        </div>
+    </div>
+    
+    <form id="assetForm" class="form-group">
+        <input type="text" id="asset_name" placeholder="Asset Name (e.g., HP EliteBook)" required>
+        <input type="text" id="category" placeholder="Category (e.g., Laptop)" required>
+        
+        <select id="condition" required style="flex: 1; min-width: 150px;">
+            <option value="New">🌟 Brand New</option>
+            <option value="Good">👍 Good</option>
+            <option value="Fair">⚠️ Fair</option>
+            <option value="Broken">❌ Broken</option>
+        </select>
+        
+        <button type="submit">Confirm Asset</button>
+    </form>
+
+    <form id="staffForm" class="form-group" style="display: none; background-color: #f8fafc; padding: 20px; border-radius: 8px; border: 1px dashed #cbd5e1; margin-bottom: 35px;">
+        <div style="width: 100%; margin-bottom: 10px; font-weight: 600; color: #475569;">👤 Register New Staff</div>
+        <input type="text" id="staff_username" placeholder="New Username (e.g., staff_mary)" required>
+        <input type="text" id="staff_password" placeholder="Assign a Password" required>
+        <button type="submit" style="background-color: #10b981;">Create Account</button>
+    </form>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Asset Name</th>
+                <th>Category</th>
+                <th>Condition</th> <th>Status</th>
+                <th>Assigned To</th>
+                <th id="actionHeader">Action</th>
+            </tr>
+        </thead>
+        <tbody id="assetTableBody">
+            </tbody>
+    </table>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
